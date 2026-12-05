@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EduPro Enterprise — Sistem Akademik & Presensi</title>
+  <title>EduPro Enterprise — Sistem Akademik, Jadwal & Penilaian</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -32,6 +32,53 @@
     }
 
     .hidden { display: none !important; }
+
+    /* ================= LOADING SPINNER PREMIUM ================= */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: opacity 0.25s ease;
+    }
+    .loader-box {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 28px 36px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .dual-ring-spinner {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-top-color: #6366f1;
+      border-bottom-color: #38bdf8;
+      animation: spinClockwise 1s linear infinite;
+      position: relative;
+      margin: 0 auto 14px auto;
+    }
+    .dual-ring-spinner::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-left-color: #a855f7;
+      border-right-color: #34d399;
+      animation: spinCounter 0.7s linear infinite;
+    }
+    @keyframes spinClockwise { 100% { transform: rotate(360deg); } }
+    @keyframes spinCounter { 100% { transform: rotate(-360deg); } }
 
     /* LOGIN LUXURY GLASS */
     .login-bg {
@@ -100,24 +147,20 @@
       border: 1px solid rgba(226, 232, 240, 0.85);
       border-radius: 18px;
       box-shadow: var(--card-shadow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .stat-gradient-1 {
       background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
-      color: white;
-      border-radius: 20px;
+      color: white; border-radius: 20px;
       box-shadow: 0 15px 30px -8px rgba(79, 70, 229, 0.4);
     }
     .stat-gradient-2 {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: white;
-      border-radius: 20px;
+      color: white; border-radius: 20px;
       box-shadow: 0 15px 30px -8px rgba(15, 23, 42, 0.35);
     }
     .stat-gradient-3 {
       background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-      color: white;
-      border-radius: 20px;
+      color: white; border-radius: 20px;
       box-shadow: 0 15px 30px -8px rgba(16, 185, 129, 0.35);
     }
 
@@ -166,9 +209,9 @@
     .guru-nav-pills .nav-link {
       color: #475569;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       border-radius: 11px;
-      padding: 9px 15px;
+      padding: 9px 13px;
       transition: all 0.2s;
     }
     .guru-nav-pills .nav-link.active {
@@ -177,7 +220,6 @@
       box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
     }
 
-    /* SCHEDULE CARD PREMIUM */
     .jadwal-card {
       border: 1px solid #e2e8f0;
       border-left: 5px solid #4f46e5;
@@ -199,7 +241,7 @@
     .school-banner { width: 100%; max-height: 170px; object-fit: cover; border-radius: 18px; box-shadow: var(--card-shadow); }
     .avatar-guru { width: 64px; height: 64px; object-fit: cover; border-radius: 16px; border: 2px solid rgba(255,255,255,0.3); }
     .table-scroll { max-height: 380px; overflow-y: auto; border-radius: 12px; }
-    .table thead th { background-color: #f8fafc; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
+    .table thead th { background-color: #f8fafc; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
 
     @media (max-width: 768px) {
       .layout-wrapper { flex-direction: column; }
@@ -209,13 +251,22 @@
 </head>
 <body>
 
+  <!-- ==================== OVERLAY LOADING SPINNER ==================== -->
+  <div id="globalLoader" class="loader-overlay hidden">
+    <div class="loader-box">
+      <div class="dual-ring-spinner"></div>
+      <h6 id="loaderText" class="fw-bold m-0 text-white">Menyinkronkan Data...</h6>
+      <small class="text-white-50">Mohon tunggu sebentar</small>
+    </div>
+  </div>
+
   <!-- ==================== HALAMAN LOGIN ==================== -->
   <div id="pageLogin" class="login-bg">
     <div class="login-card">
       <div class="text-center mb-4">
         <div class="brand-badge mb-3"><i class="bi bi-mortarboard-fill"></i></div>
         <h4 class="fw-bold text-dark mb-1">EduPro Academic Suite</h4>
-        <p class="text-muted small">Portal Terpadu Jurnal Mengajar & Presensi Digital</p>
+        <p class="text-muted small">Portal Terpadu Jurnal, Penilaian & Presensi Digital</p>
       </div>
       <div class="mb-3">
         <label class="form-label small fw-bold text-secondary">USERNAME AKUN</label>
@@ -307,23 +358,43 @@
         </div>
       </div>
 
-      <!-- 2. MANAJEMEN JADWAL PELAJARAN (FITUR BARU) -->
+      <!-- 2. MANAJEMEN JADWAL PELAJARAN (SATUAN & IMPOR EXCEL MASSAL) -->
       <div id="secJadwal" class="admin-sec hidden">
-        <h4 class="fw-bold mb-1">Manajemen Jadwal Pelajaran</h4>
-        <p class="text-muted small mb-4">Jadwal yang diinput di sini akan otomatis muncul di akun masing-masing guru untuk pengisian absensi mengajar.</p>
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <div>
+            <h4 class="fw-bold m-0">Manajemen Jadwal Pelajaran</h4>
+            <p class="text-muted small m-0">Input jadwal satuan atau impor massal sekaligus menggunakan file Excel.</p>
+          </div>
+        </div>
 
+        <!-- KARTU IMPOR JADWAL VIA EXCEL -->
+        <div class="pro-card p-4 mb-4 border-primary border-opacity-25" style="background: linear-gradient(to right, #ffffff, #f5f3ff);">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <h6 class="fw-bold text-primary mb-1"><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Impor Jadwal Massal dari Excel (.xlsx)</h6>
+              <p class="text-muted small mb-0">Unduh template terlebih dahulu, isi semua jadwal guru dalam satu file, lalu unggah di sini.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <button onclick="unduhTemplateJadwalExcel()" class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3">
+                <i class="bi bi-download me-1"></i> 1. Unduh Template Excel
+              </button>
+              <label class="btn btn-success btn-sm fw-bold rounded-pill px-3 m-0" style="cursor:pointer;">
+                <i class="bi bi-upload me-1"></i> 2. Unggah & Impor Excel
+                <input type="file" id="fileImporJadwal" accept=".xlsx, .xls" class="hidden" onchange="prosesImporJadwalExcel(this)">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM INPUT JADWAL SATUAN -->
         <div class="pro-card p-4 mb-4">
-          <h6 class="fw-bold text-primary mb-3"><i class="bi bi-plus-circle-fill me-2"></i>Tambah Slot Jadwal Mengajar</h6>
+          <h6 class="fw-bold text-dark mb-3"><i class="bi bi-plus-circle-fill text-primary me-2"></i>Tambah Jadwal Satuan (Manual)</h6>
           <div class="row g-3">
             <div class="col-md-2">
               <label class="form-label small fw-bold">Hari</label>
               <select id="jdwHari" class="form-select">
-                <option value="Senin">Senin</option>
-                <option value="Selasa">Selasa</option>
-                <option value="Rabu">Rabu</option>
-                <option value="Kamis">Kamis</option>
-                <option value="Jumat">Jumat</option>
-                <option value="Sabtu">Sabtu</option>
+                <option value="Senin">Senin</option><option value="Selasa">Selasa</option><option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option><option value="Jumat">Jumat</option><option value="Sabtu">Sabtu</option>
               </select>
             </div>
             <div class="col-md-2">
@@ -379,7 +450,6 @@
       <div id="secRekapAdmin" class="admin-sec hidden">
         <h4 class="fw-bold mb-3">Rekapitulasi Kehadiran Sekolah</h4>
 
-        <!-- REKAP GURU -->
         <div class="pro-card p-4 mb-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
             <div class="d-flex flex-wrap align-items-center gap-2">
@@ -410,7 +480,6 @@
           </div>
         </div>
 
-        <!-- REKAP SISWA -->
         <div class="pro-card p-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
             <h6 class="fw-bold text-success m-0"><i class="bi bi-people-fill me-1"></i> Rekap Kehadiran Siswa</h6>
@@ -563,8 +632,7 @@
   </div>
 
   <!-- ==================== DASHBOARD GURU ==================== -->
-  <div id="pageGuru" class="container py-4 hidden" style="max-width: 1020px;">
-    <!-- Header Topbar Luxury -->
+  <div id="pageGuru" class="container py-4 hidden" style="max-width: 1080px;">
     <div class="guru-topbar mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div class="d-flex align-items-center gap-3">
@@ -582,14 +650,16 @@
       </div>
     </div>
 
-    <!-- Navigasi Menu Guru -->
+    <!-- Navigasi Menu Guru (Termasuk Input Nilai & Rekap Nilai Harian) -->
     <ul class="nav nav-pills guru-nav-pills mb-4">
-      <li class="nav-item"><button class="nav-link active" onclick="bukaMenuGuru('gTabAbsenGuru', this)"><i class="bi bi-calendar-check me-1"></i> 1. Jadwal & Absen Guru</button></li>
+      <li class="nav-item"><button class="nav-link active" onclick="bukaMenuGuru('gTabAbsenGuru', this)"><i class="bi bi-calendar-check me-1"></i> 1. Jadwal & Absen</button></li>
       <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabJurnal', this)"><i class="bi bi-journal-text me-1"></i> 2. Jurnal & Absen Murid</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabEditAbsen', this)"><i class="bi bi-pencil-square me-1"></i> 3. Edit Kehadiran</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapSiswa', this)"><i class="bi bi-people me-1"></i> 4. Rekap Absen Siswa</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapGuru', this)"><i class="bi bi-bar-chart-line me-1"></i> 5. Rekap Absen Saya</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabProfil', this)"><i class="bi bi-person-gear me-1"></i> 6. Foto & Password</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabEditAbsen', this)"><i class="bi bi-pencil-square me-1"></i> 3. Edit Absen</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabInputNilai', this)"><i class="bi bi-award-fill me-1"></i> 4. Penilaian Siswa</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapNilai', this)"><i class="bi bi-table me-1"></i> 5. Rekap Nilai Harian</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapSiswa', this)"><i class="bi bi-people me-1"></i> 6. Rekap Absen Siswa</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapGuru', this)"><i class="bi bi-bar-chart-line me-1"></i> 7. Rekap Saya</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabProfil', this)"><i class="bi bi-person-gear me-1"></i> 8. Profil</button></li>
     </ul>
 
     <!-- TAB 1: ABSENSI GURU SESUAI JADWAL PELAJARAN -->
@@ -603,12 +673,9 @@
           <span id="badgeTglGuru" class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold"></span>
         </div>
 
-        <div id="containerJadwalHariIni" class="row g-3">
-          <!-- Kartu Jadwal Hari Ini dirender otomatis di sini -->
-        </div>
+        <div id="containerJadwalHariIni" class="row g-3"></div>
       </div>
 
-      <!-- Lihat Seluruh Jadwal Mingguan Guru -->
       <div class="pro-card p-4">
         <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-calendar3 me-2"></i>Seluruh Jadwal Mengajar Saya (Senin – Sabtu)</h6>
         <div class="table-responsive">
@@ -680,7 +747,103 @@
       </div>
     </div>
 
-    <!-- TAB 4: REKAP ABSENSI SISWA -->
+    <!-- TAB 4: INPUT PENILAIAN SISWA (FITUR BARU) -->
+    <div id="gTabInputNilai" class="guru-sec hidden">
+      <div class="pro-card p-4 mb-4">
+        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-award-fill me-2"></i>Formulir Penilaian Siswa</h6>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Pilih Kelas</label>
+            <select id="nilaiKelas" class="form-select" onchange="renderDaftarInputNilaiSiswa()">
+              <option value="">-- Pilih Kelas --</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Mata Pelajaran</label>
+            <select id="nilaiMapel" class="form-select">
+              <option value="">-- Pilih Mapel --</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Kategori Penilaian</label>
+            <select id="nilaiJenis" class="form-select">
+              <option value="Tugas Harian">Tugas Harian</option>
+              <option value="Ulangan Harian">Ulangan Harian (UH)</option>
+              <option value="Praktik / Keterampilan">Praktik / Keterampilan</option>
+              <option value="PTS">Penilaian Tengah Semester (PTS)</option>
+              <option value="PAS">Penilaian Akhir Semester (PAS)</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Judul / Keterangan Tugas</label>
+            <input type="text" id="nilaiJudul" class="form-control" placeholder="Cth: Bab 1 Teks Laporan">
+          </div>
+        </div>
+      </div>
+
+      <div class="pro-card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold m-0">Daftar Nilai Murid (Skala 0 – 100)</h6>
+          <button onclick="isiNilaiSerentak(85)" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Set Semua 85</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead>
+              <tr><th style="width:50px;" class="text-center">No</th><th>NISN</th><th>Nama Murid</th><th style="width:140px;" class="text-center">Nilai (0-100)</th></tr>
+            </thead>
+            <tbody id="tbodyInputNilaiSiswa">
+              <tr><td colspan="4" class="text-center text-muted py-4">Pilih kelas terlebih dahulu untuk menampilkan daftar siswa.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button onclick="kirimNilaiSiswa()" class="btn btn-primary btn-lg w-100 fw-bold py-3"><i class="bi bi-save2-fill me-2"></i>Simpan Data Penilaian Siswa</button>
+    </div>
+
+    <!-- TAB 5: REKAP NILAI HARIAN SISWA (FITUR BARU) -->
+    <div id="gTabRekapNilai" class="guru-sec pro-card p-4 hidden">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h5 class="fw-bold text-primary m-0"><i class="bi bi-table me-2"></i>Rekapitulasi Nilai Harian Siswa</h5>
+          <p class="text-muted small m-0">Menampilkan riwayat nilai per tanggal & nilai rata-rata siswa secara otomatis.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button onclick="unduhRekapNilai('excel')" class="btn btn-success btn-sm fw-semibold rounded-pill px-3"><i class="bi bi-file-earmark-excel"></i> Unduh Excel</button>
+          <button onclick="unduhRekapNilai('pdf')" class="btn btn-danger btn-sm fw-semibold rounded-pill px-3"><i class="bi bi-file-earmark-pdf"></i> Unduh PDF</button>
+        </div>
+      </div>
+
+      <div class="row g-2 mb-3 bg-light p-3 rounded-3 border">
+        <div class="col-md-4">
+          <label class="form-label small fw-bold mb-1">Pilih Kelas:</label>
+          <select id="filterKelasRekapNilai" class="form-select form-select-sm" onchange="renderTabelRekapNilaiHarian()"></select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-bold mb-1">Pilih Mata Pelajaran:</label>
+          <select id="filterMapelRekapNilai" class="form-select form-select-sm" onchange="renderTabelRekapNilaiHarian()"></select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-bold mb-1">Kategori Nilai:</label>
+          <select id="filterJenisRekapNilai" class="form-select form-select-sm" onchange="renderTabelRekapNilaiHarian()">
+            <option value="ALL">Semua Kategori Penilaian</option>
+            <option value="Tugas Harian">Tugas Harian</option>
+            <option value="Ulangan Harian">Ulangan Harian (UH)</option>
+            <option value="Praktik / Keterampilan">Praktik / Keterampilan</option>
+            <option value="PTS">PTS</option>
+            <option value="PAS">PAS</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="tabelRekapNilaiUI" class="table table-bordered table-sm text-center align-middle mb-0">
+          <thead id="theadRekapNilai"></thead>
+          <tbody id="tbodyRekapNilai"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 6: REKAP ABSENSI SISWA -->
     <div id="gTabRekapSiswa" class="guru-sec pro-card p-4 hidden">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div class="d-flex flex-wrap align-items-center gap-2">
@@ -714,7 +877,7 @@
       </div>
     </div>
 
-    <!-- TAB 5: REKAP ABSENSI GURU PRIBADI -->
+    <!-- TAB 7: REKAP ABSENSI GURU PRIBADI -->
     <div id="gTabRekapGuru" class="guru-sec pro-card p-4 hidden">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
         <h6 class="fw-bold text-success m-0">Rekap Kehadiran Mengajar Saya</h6>
@@ -732,7 +895,7 @@
       </div>
     </div>
 
-    <!-- TAB 6: FOTO & PASSWORD -->
+    <!-- TAB 8: FOTO & PASSWORD -->
     <div id="gTabProfil" class="guru-sec pro-card p-4 hidden">
       <h6 class="fw-bold mb-3">Pengaturan Profil & Keamanan Akun Guru</h6>
       <div class="mb-3">
@@ -761,15 +924,28 @@
       return NAMA_HARI[new Date().getDay()];
     }
 
-    async function callAPI(action, payload = {}) {
+    // KONTROL ANIMASI LOADING SPINNER
+    function showLoader(pesan = "Menyinkronkan Data...") {
+      document.getElementById('loaderText').innerText = pesan;
+      document.getElementById('globalLoader').classList.remove('hidden');
+    }
+    function hideLoader() {
+      document.getElementById('globalLoader').classList.add('hidden');
+    }
+
+    async function callAPI(action, payload = {}, loadingMsg = "Memproses Permintaan...") {
+      showLoader(loadingMsg);
       try {
         const response = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: action, payload: payload })
         });
-        return await response.json();
+        const res = await response.json();
+        hideLoader();
+        return res;
       } catch (error) {
+        hideLoader();
         alert("Koneksi ke server gagal: " + error.message);
         return { status: "error" };
       }
@@ -807,12 +983,7 @@
       const p = document.getElementById('loginPass').value;
       if (!u || !p) return alert("Masukkan username dan password!");
 
-      const btn = document.getElementById('btnLogin');
-      btn.disabled = true; btn.innerText = "Memverifikasi...";
-
-      const res = await callAPI('login', { username: u, password: p });
-      btn.disabled = false; btn.innerHTML = 'Masuk ke Sistem <i class="bi bi-arrow-right ms-1"></i>';
-
+      const res = await callAPI('login', { username: u, password: p }, "Memverifikasi Akun...");
       if (res.status === 'success') {
         currentUser = res.user;
         document.getElementById('pageLogin').classList.add('hidden');
@@ -824,7 +995,7 @@
 
     async function refreshAllData() {
       const uname = currentUser.role === 'Guru' ? currentUser.username : null;
-      const data = await callAPI('getAllData', { usernameGuru: uname });
+      const data = await callAPI('getAllData', { usernameGuru: uname }, "Memuat Database Akademik...");
       if (data && data.pengaturan) {
         appData = data;
         if (currentUser.role === 'Admin') {
@@ -865,10 +1036,9 @@
       document.getElementById('statJmlSiswa').innerText = appData.siswa.length + " Murid";
       document.getElementById('statJmlJadwal').innerText = appData.jadwal.length + " Sesi";
 
-      // Dropdown form jadwal
       document.getElementById('jdwKelas').innerHTML = appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
       document.getElementById('jdwMapel').innerHTML = appData.mapel.map(m => `<option value="${m.nama}">${m.nama}</option>`).join('');
-      document.getElementById('jdwGuru').innerHTML = appData.guru.map(g => `<option value="${g.username}">${g.nama}</option>`).join('');
+      document.getElementById('jdwGuru').innerHTML = appData.guru.map(g => `<option value="${g.username}">${g.nama} (${g.username})</option>`).join('');
 
       document.getElementById('tbodyGuru').innerHTML = appData.guru.map((g, idx) => `
         <tr>
@@ -908,7 +1078,57 @@
       renderRekapAdminSiswa();
     }
 
-    // CRUD Jadwal Admin
+    // FITUR IMPOR & UNDUH TEMPLATE JADWAL EXCEL (ADMIN)
+    function unduhTemplateJadwalExcel() {
+      const sampleUser = appData.guru.length ? appData.guru[0].username : "sohib";
+      const sampleKelas = appData.kelasUnik.length ? appData.kelasUnik[0] : "10 TKJ C";
+      const sampleMapel = appData.mapel.length ? appData.mapel[0].nama : "Bahasa Indonesia";
+
+      const templateRows = [
+        { Hari: "Senin", Jam_Mulai: "07:30", Jam_Selesai: "09:00", Username_Guru: sampleUser, Kelas: sampleKelas, Mapel: sampleMapel },
+        { Hari: "Selasa", Jam_Mulai: "09:15", Jam_Selesai: "10:45", Username_Guru: sampleUser, Kelas: sampleKelas, Mapel: sampleMapel }
+      ];
+
+      const ws = XLSX.utils.json_to_sheet(templateRows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Template_Jadwal");
+      XLSX.writeFile(wb, "Template_Impor_Jadwal_Pelajaran.xlsx");
+    }
+
+    function prosesImporJadwalExcel(input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      showLoader("Membaca File Excel Jadwal...");
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSX.utils.sheet_to_json(firstSheet);
+
+          const mappedRows = jsonRows.map(r => ({
+            hari: r.Hari || r.hari || "",
+            jamMulai: r.Jam_Mulai || r.jam_mulai || "07:30",
+            jamSelesai: r.Jam_Selesai || r.jam_selesai || "09:00",
+            usernameGuru: r.Username_Guru || r.username_guru || "",
+            kelas: r.Kelas || r.kelas || "",
+            mapel: r.Mapel || r.mapel || ""
+          }));
+
+          input.value = ""; // Reset input file
+          const res = await callAPI('imporJadwalMassal', { rows: mappedRows }, "Mengimpor Jadwal ke Database...");
+          alert(res.message);
+          if (res.status === 'success') await refreshAllData();
+        } catch (err) {
+          hideLoader();
+          alert("Gagal membaca file Excel: " + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
     async function simpanJadwalAdmin() {
       const payload = {
         hari: document.getElementById('jdwHari').value,
@@ -919,7 +1139,7 @@
         usernameGuru: document.getElementById('jdwGuru').value
       };
       if (!payload.kelas || !payload.mapel || !payload.usernameGuru) return alert("Lengkapi semua pilihan jadwal!");
-      const res = await callAPI('simpanJadwal', payload);
+      const res = await callAPI('simpanJadwal', payload, "Menyimpan Jadwal...");
       alert(res.message);
       await refreshAllData();
     }
@@ -942,7 +1162,7 @@
 
     async function hapusJadwalAdmin(id) {
       if (confirm("Hapus slot jadwal pelajaran ini?")) {
-        const res = await callAPI('hapusJadwal', { id: id });
+        const res = await callAPI('hapusJadwal', { id: id }, "Menghapus Jadwal...");
         alert(res.message);
         await refreshAllData();
       }
@@ -1027,12 +1247,12 @@
         password: document.getElementById('guruPass').value
       };
       if (!payload.nama || !payload.username || !payload.password) return alert("Lengkapi form guru!");
-      const res = await callAPI('simpanGuru', payload);
+      const res = await callAPI('simpanGuru', payload, "Menyimpan Akun Guru...");
       alert(res.message); resetFormGuru(); await refreshAllData();
     }
     async function hapusDataGuru(id) {
       if (confirm("Yakin hapus akun guru ini?")) {
-        const res = await callAPI('hapusGuru', { id: id });
+        const res = await callAPI('hapusGuru', { id: id }, "Menghapus Akun Guru...");
         alert(res.message); await refreshAllData();
       }
     }
@@ -1062,12 +1282,12 @@
         kelas: document.getElementById('siswaKelas').value
       };
       if (!payload.nisn || !payload.nama || !payload.kelas) return alert("Lengkapi data murid!");
-      const res = await callAPI('simpanSiswa', payload);
+      const res = await callAPI('simpanSiswa', payload, "Menyimpan Data Murid...");
       alert(res.message); resetFormSiswa(); await refreshAllData();
     }
     async function hapusDataSiswa(nisn) {
       if (confirm("Yakin hapus data murid ini?")) {
-        const res = await callAPI('hapusSiswa', { nisn: nisn });
+        const res = await callAPI('hapusSiswa', { nisn: nisn }, "Menghapus Data Murid...");
         alert(res.message); await refreshAllData();
       }
     }
@@ -1075,11 +1295,11 @@
     async function simpanMapel() {
       const m = document.getElementById('inputMapel').value;
       if (!m) return alert("Isi nama mata pelajaran!");
-      const res = await callAPI('tambahMapel', { namaMapel: m });
+      const res = await callAPI('tambahMapel', { namaMapel: m }, "Menambahkan Mata Pelajaran...");
       alert(res.message); document.getElementById('inputMapel').value = ''; await refreshAllData();
     }
     async function hapusDataMapel(id) {
-      const res = await callAPI('hapusMapel', { id: id });
+      const res = await callAPI('hapusMapel', { id: id }, "Menghapus Mata Pelajaran...");
       alert(res.message); await refreshAllData();
     }
 
@@ -1090,13 +1310,10 @@
       const fLogo = document.getElementById('fileLogoSekolah').files[0];
       const fBanner = document.getElementById('fileBannerSekolah').files[0];
 
-      const btn = document.getElementById('btnSimpanSetting');
-      btn.disabled = true; btn.innerText = "Menyimpan...";
-
+      showLoader("Mengompres & Menyimpan Pengaturan...");
       compressImageToBase64(fLogo, 150, function(logoB64) {
         compressImageToBase64(fBanner, 700, async function(bannerB64) {
-          const res = await callAPI('simpanSetting', { namaSekolah: nama, logo: logoB64, banner: bannerB64, namaKepsek: namaKepsek, nipKepsek: nipKepsek });
-          btn.disabled = false; btn.innerText = "Simpan Pengaturan";
+          const res = await callAPI('simpanSetting', { namaSekolah: nama, logo: logoB64, banner: bannerB64, namaKepsek: namaKepsek, nipKepsek: nipKepsek }, "Menyimpan Identitas Sekolah...");
           alert(res.message); await refreshAllData();
         });
       });
@@ -1119,7 +1336,6 @@
       const guruObj = appData.guru.find(g => g.username === currentUser.username);
       if (guruObj && guruObj.foto) document.getElementById('guruAvatarImg').src = guruObj.foto;
 
-      // Render Jadwal Guru Hari Ini & Jadwal Mingguan
       renderJadwalDanAbsenGuru();
 
       const optKelas = '<option value="">-- Pilih Kelas --</option>' + appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
@@ -1127,6 +1343,11 @@
 
       document.getElementById('guruKelas').innerHTML = optKelas;
       document.getElementById('guruMapel').innerHTML = optMapel;
+      document.getElementById('nilaiKelas').innerHTML = optKelas;
+      document.getElementById('nilaiMapel').innerHTML = optMapel;
+
+      document.getElementById('filterKelasRekapNilai').innerHTML = appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
+      document.getElementById('filterMapelRekapNilai').innerHTML = '<option value="ALL">Semua Mapel</option>' + appData.mapel.map(m => `<option value="${m.nama}">${m.nama}</option>`).join('');
 
       document.getElementById('filterKelasRekapGuru').innerHTML = '<option value="ALL">Semua Kelas</option>' +
         appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
@@ -1136,6 +1357,7 @@
       document.getElementById('selectRiwayatJurnal').innerHTML = '<option value="">-- Pilih Riwayat Jurnal --</option>' +
         appData.riwayatJurnal.map((r, i) => `<option value="${i}">${r.tanggal} (${r.jam}) - Kelas ${r.kelas} - ${r.mapel}</option>`).join('');
 
+      renderTabelRekapNilaiHarian();
       renderRekapGuruSiswa();
       renderRekapGuruPribadi();
     }
@@ -1147,8 +1369,6 @@
 
       const semuaJadwalSaya = appData.jadwal.filter(j => j.usernameGuru === currentUser.username);
       const jadwalHariIni = semuaJadwalSaya.filter(j => j.hari.toLowerCase() === hariIni.toLowerCase());
-
-      // Log absen guru pada tanggal hari ini
       const absenHariIni = appData.rawAbsenGuru.filter(a => a.username === currentUser.username && a.tanggal === appData.hariIniTanggal);
 
       const container = document.getElementById('containerJadwalHariIni');
@@ -1201,7 +1421,6 @@
         }).join('');
       }
 
-      // Render tabel seluruh jadwal mingguan guru
       document.getElementById('tbodySemuaJadwalGuru').innerHTML = semuaJadwalSaya.length ? semuaJadwalSaya.map(j => `
         <tr>
           <td><span class="badge bg-primary">${j.hari}</span></td>
@@ -1218,7 +1437,7 @@
         status: status,
         kelas: kelas,
         mapel: mapel
-      });
+      }, "Mencatat Presensi Mengajar...");
       alert(res.message);
       await refreshAllData();
     }
@@ -1231,6 +1450,182 @@
       renderSiswaKelasGuru();
     }
 
+    // ================= FITUR PENILAIAN SISWA & REKAP NILAI HARIAN (GURU) =================
+    function renderDaftarInputNilaiSiswa() {
+      const kls = document.getElementById('nilaiKelas').value;
+      const tbody = document.getElementById('tbodyInputNilaiSiswa');
+      const list = appData.siswa.filter(s => s.kelas === kls);
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Tidak ada siswa di kelas ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map((s, idx) => `
+        <tr class="row-nilai-siswa">
+          <td class="text-center">${idx + 1}</td>
+          <td>${s.nisn}</td>
+          <td class="fw-semibold nama-siswa-nilai">${s.nama}</td>
+          <td>
+            <input type="number" min="0" max="100" class="form-control form-control-sm text-center fw-bold input-angka-nilai" placeholder="0 - 100">
+          </td>
+        </tr>`).join('');
+    }
+
+    function isiNilaiSerentak(angka) {
+      document.querySelectorAll('.input-angka-nilai').forEach(inp => inp.value = angka);
+    }
+
+    async function kirimNilaiSiswa() {
+      const kelas = document.getElementById('nilaiKelas').value;
+      const mapel = document.getElementById('nilaiMapel').value;
+      const jenis = document.getElementById('nilaiJenis').value;
+      const judul = document.getElementById('nilaiJudul').value || jenis;
+
+      if (!kelas || !mapel) return alert("Pilih Kelas dan Mata Pelajaran terlebih dahulu!");
+
+      const daftarNilai = [];
+      document.querySelectorAll('.row-nilai-siswa').forEach(r => {
+        const val = r.querySelector('.input-angka-nilai').value;
+        if (val !== "") {
+          daftarNilai.push({
+            namaSiswa: r.querySelector('.nama-siswa-nilai').innerText,
+            nilai: Number(val)
+          });
+        }
+      });
+
+      if (!daftarNilai.length) return alert("Masukkan minimal satu nilai siswa!");
+
+      const res = await callAPI('simpanNilai', {
+        usernameGuru: currentUser.username,
+        namaGuru: currentUser.nama,
+        kelas: kelas,
+        mapel: mapel,
+        jenis: jenis,
+        judul: judul,
+        daftarNilai: daftarNilai
+      }, "Menyimpan Nilai Siswa...");
+
+      alert(res.message);
+      if (res.status === 'success') {
+        document.getElementById('nilaiJudul').value = '';
+        await refreshAllData();
+      }
+    }
+
+    function getMatriksNilaiHarian() {
+      const fKelas = document.getElementById('filterKelasRekapNilai').value;
+      const fMapel = document.getElementById('filterMapelRekapNilai').value;
+      const fJenis = document.getElementById('filterJenisRekapNilai').value;
+
+      const logs = (appData.rawNilaiSiswa || []).filter(n => {
+        return n.usernameGuru === currentUser.username &&
+               (!fKelas || n.kelas === fKelas) &&
+               (fMapel === 'ALL' || n.mapel === fMapel) &&
+               (fJenis === 'ALL' || n.jenis === fJenis);
+      });
+
+      // Kumpulkan kolom penilaian unik (Tanggal + Jenis + Judul)
+      const kolomMap = new Map();
+      logs.forEach(l => {
+        const key = `${l.tanggal}|${l.jenis}|${l.judul}`;
+        if (!kolomMap.has(key)) {
+          kolomMap.set(key, { key: key, tanggal: l.tanggal, jenis: l.jenis, judul: l.judul });
+        }
+      });
+      const daftarKolom = Array.from(kolomMap.values());
+      const listSiswa = appData.siswa.filter(s => s.kelas === fKelas);
+
+      return { fKelas, fMapel, fJenis, daftarKolom, listSiswa, logs };
+    }
+
+    function renderTabelRekapNilaiHarian() {
+      const { daftarKolom, listSiswa, logs } = getMatriksNilaiHarian();
+      const thead = document.getElementById('theadRekapNilai');
+      const tbody = document.getElementById('tbodyRekapNilai');
+
+      if (!listSiswa.length) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '<tr><td class="text-center text-muted py-4">Belum ada data siswa pada kelas terpilih.</td></tr>';
+        return;
+      }
+
+      let headHtml = '<tr><th style="width:45px;">No</th><th>NISN</th><th class="text-start">Nama Siswa</th>';
+      daftarKolom.forEach(k => {
+        headHtml += `<th><span class="d-block text-primary">${k.tanggal}</span><small class="text-muted">${k.judul}</small></th>`;
+      });
+      headHtml += '<th class="bg-primary text-white" style="width:90px;">Rata-Rata</th></tr>';
+      thead.innerHTML = headHtml;
+
+      tbody.innerHTML = listSiswa.map((s, idx) => {
+        let total = 0, count = 0;
+        let rowHtml = `<tr><td>${idx + 1}</td><td>${s.nisn}</td><td class="text-start fw-semibold">${s.nama}</td>`;
+
+        daftarKolom.forEach(k => {
+          const item = logs.find(l => l.namaSiswa === s.nama && `${l.tanggal}|${l.jenis}|${l.judul}` === k.key);
+          if (item) {
+            total += item.nilai;
+            count++;
+            const badgeColor = item.nilai < 75 ? 'text-danger fw-bold' : 'text-dark fw-semibold';
+            rowHtml += `<td class="${badgeColor}">${item.nilai}</td>`;
+          } else {
+            rowHtml += `<td class="text-muted">-</td>`;
+          }
+        });
+
+        const avg = count > 0 ? (total / count).toFixed(1) : '-';
+        rowHtml += `<td class="fw-bold bg-light text-primary">${avg}</td></tr>`;
+        return rowHtml;
+      }).join('');
+    }
+
+    function unduhRekapNilai(format) {
+      const { fKelas, fMapel, daftarKolom, listSiswa, logs } = getMatriksNilaiHarian();
+      if (!daftarKolom.length) return alert("Belum ada data nilai yang tersimpan pada filter ini!");
+
+      const headers = ['No', 'NISN', 'Nama Siswa', ...daftarKolom.map(k => `${k.tanggal} (${k.judul})`), 'Rata-Rata'];
+      const rows = listSiswa.map((s, idx) => {
+        let total = 0, count = 0;
+        const r = [idx + 1, s.nisn, s.nama];
+        daftarKolom.forEach(k => {
+          const item = logs.find(l => l.namaSiswa === s.nama && `${l.tanggal}|${l.jenis}|${l.judul}` === k.key);
+          if (item) { total += item.nilai; count++; r.push(item.nilai); }
+          else { r.push('-'); }
+        });
+        r.push(count > 0 ? (total / count).toFixed(1) : '-');
+        return r;
+      });
+
+      const judulLaporan = `Rekap Nilai Harian ${fKelas} - ${fMapel === 'ALL' ? 'Semua Mapel' : fMapel}`;
+
+      if (format === 'excel') {
+        const aoa = [[judulLaporan], [`Guru Pengajar: ${currentUser.nama}`], [], headers, ...rows];
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Rekap_Nilai");
+        XLSX.writeFile(wb, `${judulLaporan}.xlsx`);
+      } else {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('l', 'mm', 'a4');
+        doc.setFontSize(13); doc.setFont("helvetica", "bold");
+        doc.text(judulLaporan, 14, 16);
+        doc.setFontSize(10); doc.setFont("helvetica", "normal");
+        doc.text(`Guru Pengajar: ${currentUser.nama} (NIP. ${currentUser.nip})`, 14, 22);
+
+        doc.autoTable({
+          startY: 27,
+          head: [headers],
+          body: rows,
+          theme: 'grid',
+          styles: { fontSize: 8, halign: 'center' },
+          columnStyles: { 2: { halign: 'left' } }
+        });
+        doc.save(`${judulLaporan}.pdf`);
+      }
+    }
+
+    // ================= REKAP ABSENSI & JURNAL GURU =================
     function renderRekapGuruSiswa() {
       const filterKls = document.getElementById('filterKelasRekapGuru').value;
       const filterMpl = document.getElementById('filterMapelRekapGuru').value;
@@ -1309,10 +1704,7 @@
         });
       });
 
-      const btn = document.getElementById('btnKirimJurnal');
-      btn.disabled = true; btn.innerText = "Menyimpan...";
-      const res = await callAPI('simpanJurnal', { usernameGuru: currentUser.username, namaGuru: currentUser.nama, kelas, mapel, materi, tugas, presensi });
-      btn.disabled = false; btn.innerText = "Simpan Jurnal & Kehadiran Siswa";
+      const res = await callAPI('simpanJurnal', { usernameGuru: currentUser.username, namaGuru: currentUser.nama, kelas, mapel, materi, tugas, presensi }, "Menyimpan Jurnal & Kehadiran...");
       alert(res.message);
       document.getElementById('guruMateri').value = '';
       document.getElementById('guruTugas').value = '';
@@ -1348,7 +1740,7 @@
           status: r.querySelector('.status-baru').value
         });
       });
-      const res = await callAPI('updateAbsen', { updates: updates });
+      const res = await callAPI('updateAbsen', { updates: updates }, "Memperbarui Presensi...");
       alert(res.message); await refreshAllData();
     }
 
@@ -1356,12 +1748,9 @@
       const passBaru = document.getElementById('guruPassBaru').value;
       const fileFoto = document.getElementById('fileFotoGuru').files[0];
 
-      const btn = document.getElementById('btnSimpanProfilGuru');
-      btn.disabled = true; btn.innerText = "Menyimpan...";
-
+      showLoader("Mengompres Foto Profil...");
       compressImageToBase64(fileFoto, 150, async function(fotoB64) {
-        const res = await callAPI('updateProfil', { username: currentUser.username, passwordBaru: passBaru, fotoBase64: fotoB64 });
-        btn.disabled = false; btn.innerText = "Simpan Foto & Password";
+        const res = await callAPI('updateProfil', { username: currentUser.username, passwordBaru: passBaru, fotoBase64: fotoB64 }, "Menyimpan Perubahan Profil...");
         alert(res.message);
         document.getElementById('guruPassBaru').value = '';
         await refreshAllData();
