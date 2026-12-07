@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>EduPro v3.1 — Enterprise Academic & Assessment System</title>
+  <title>WUSTHO BINA INSAN — Sistem Akademik & Jurnal Mengajar</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,11 +18,11 @@
 
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --accent: #06b6d4;
-      --dark-bg: #0b0f19;
-      --dark-card: #111827;
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --accent: #eab308;
+      --dark-bg: #022c22;
+      --dark-card: #064e3b;
       --surface: #f1f5f9;
       --shadow-luxury: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
     }
@@ -40,7 +40,7 @@
     .luxury-loader {
       position: fixed;
       inset: 0;
-      background: rgba(11, 15, 25, 0.78);
+      background: rgba(2, 44, 34, 0.82);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       z-index: 99999;
@@ -49,12 +49,12 @@
       justify-content: center;
     }
     .loader-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.92), rgba(2, 44, 34, 0.96));
+      border: 1px solid rgba(234, 179, 8, 0.4);
       padding: 32px 44px;
       border-radius: 28px;
       text-align: center;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 30px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 30px rgba(21, 128, 61, 0.3);
     }
     .orbit-spinner {
       width: 64px;
@@ -69,28 +69,28 @@
       border: 4px solid transparent;
     }
     .orbit-ring:nth-child(1) {
-      border-top-color: #6366f1;
-      border-right-color: #6366f1;
+      border-top-color: #22c55e;
+      border-right-color: #22c55e;
       animation: spinRight 1.1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
     }
     .orbit-ring:nth-child(2) {
       inset: 8px;
-      border-bottom-color: #06b6d4;
-      border-left-color: #06b6d4;
+      border-bottom-color: #eab308;
+      border-left-color: #eab308;
       animation: spinLeft 0.85s cubic-bezier(0.5, 0, 0.5, 1) infinite;
     }
     .orbit-ring:nth-child(3) {
       inset: 16px;
-      border-top-color: #10b981;
+      border-top-color: #ffffff;
       animation: spinRight 0.6s linear infinite;
     }
     @keyframes spinRight { 100% { transform: rotate(360deg); } }
     @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
 
-    /* ================= LOGIN SCREEN ================= */
+    /* ================= LOGIN SCREEN (TEMA WUSTHO BINA INSAN) ================= */
     .login-wrapper {
       min-height: 100vh;
-      background: radial-gradient(circle at 15% 20%, #1e1b4b 0%, #0b0f19 60%, #05070c 100%);
+      background: radial-gradient(circle at 15% 20%, #064e3b 0%, #022c22 60%, #011812 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -103,27 +103,45 @@
       width: 100%;
       max-width: 430px;
       box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+      border-top: 5px solid #eab308;
     }
-    .logo-emblem {
-      width: 64px; height: 64px;
-      background: linear-gradient(135deg, #4f46e5, #06b6d4);
-      border-radius: 20px;
-      display: inline-flex; align-items: center; justify-content: center;
-      color: white; font-size: 2rem;
-      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.35);
+    .logo-wustho-login {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(6, 78, 59, 0.25));
+      transition: transform 0.3s ease;
+    }
+    .logo-wustho-login:hover {
+      transform: scale(1.05);
+    }
+    .btn-login-wustho {
+      background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+      border: none;
+      border-radius: 14px;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px 20px;
+      box-shadow: 0 10px 20px -5px rgba(21, 128, 61, 0.45);
+      transition: all 0.2s ease;
+    }
+    .btn-login-wustho:hover {
+      background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+      color: #fef08a;
+      transform: translateY(-1px);
     }
 
     /* ================= SIDEBAR ADMIN ================= */
     .sidebar {
       min-height: 100vh;
       width: 275px;
-      background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+      background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
       color: #f8fafc;
       flex-shrink: 0;
-      border-right: 1px solid rgba(255,255,255,0.07);
+      border-right: 1px solid rgba(255,255,255,0.08);
     }
     .sidebar .nav-link {
-      color: #94a3b8;
+      color: #cbd5e1;
       font-weight: 500;
       font-size: 0.9rem;
       padding: 12px 16px;
@@ -135,15 +153,15 @@
       align-items: center;
     }
     .sidebar .nav-link:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.09);
       color: #ffffff;
       transform: translateX(4px);
     }
     .sidebar .nav-link.active {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      background: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
       color: #ffffff;
       font-weight: 700;
-      box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.5);
+      box-shadow: 0 10px 20px -5px rgba(21, 128, 61, 0.5);
     }
 
     /* ================= CARDS & BUTTONS ================= */
@@ -159,8 +177,8 @@
       background: #fffbeb;
     }
     .import-banner {
-      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
-      border: 1.5px dashed #6366f1;
+      background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%);
+      border: 1.5px dashed #15803d;
       border-radius: 20px;
     }
     .form-control, .form-select {
@@ -171,28 +189,29 @@
     }
     .form-control:focus, .form-select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+      box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.14);
     }
     .btn-primary {
-      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+      background: linear-gradient(135deg, #15803d 0%, #166534 100%);
       border: none;
       border-radius: 12px;
       font-weight: 600;
       padding: 10px 20px;
-      box-shadow: 0 8px 16px -4px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 8px 16px -4px rgba(21, 128, 61, 0.35);
     }
     .btn-primary:hover {
-      background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+      background: linear-gradient(135deg, #166534 0%, #14532d 100%);
       transform: translateY(-1px);
     }
 
     /* ================= GURU PORTAL ================= */
     .guru-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #15803d 100%);
       color: white;
       border-radius: 24px;
       padding: 24px 28px;
-      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.4);
+      box-shadow: 0 20px 35px -10px rgba(2, 44, 34, 0.45);
+      border-bottom: 4px solid #eab308;
     }
     .guru-tabs {
       background: #ffffff;
@@ -213,14 +232,14 @@
       transition: all 0.2s;
     }
     .guru-tabs .nav-link.active {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      background: linear-gradient(135deg, #15803d, #166534);
       color: white;
-      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 6px 15px rgba(21, 128, 61, 0.35);
     }
 
     .jadwal-card {
       border: 1px solid #e2e8f0;
-      border-left: 5px solid #4f46e5;
+      border-left: 5px solid #15803d;
       border-radius: 18px;
       background: #ffffff;
       padding: 20px;
@@ -229,9 +248,9 @@
     .jadwal-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-luxury); }
     .jadwal-card.done { border-left-color: #10b981; background: #ecfdf5; }
 
-    .school-logo { width: 52px; height: 52px; object-fit: contain; background: white; border-radius: 14px; padding: 4px; }
+    .school-logo { width: 54px; height: 54px; object-fit: contain; background: white; border-radius: 14px; padding: 3px; }
     .school-banner { width: 100%; max-height: 170px; object-fit: cover; border-radius: 20px; }
-    .avatar-guru { width: 64px; height: 64px; object-fit: cover; border-radius: 18px; border: 2px solid rgba(255,255,255,0.35); }
+    .avatar-guru { width: 64px; height: 64px; object-fit: cover; border-radius: 18px; border: 2px solid rgba(255,255,255,0.45); }
     .table thead th { background-color: #f8fafc; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
     .table-scroll { max-height: 380px; overflow-y: auto; }
 
@@ -252,7 +271,7 @@
         <div class="orbit-ring"></div>
       </div>
       <h6 id="loaderText" class="fw-bold text-white mb-1">Menyinkronkan Sistem...</h6>
-      <small class="text-info opacity-75">EduPro Academic Cloud Engine</small>
+      <small class="text-warning opacity-90">WUSTHO BINA INSAN — Academic Cloud</small>
     </div>
   </div>
 
@@ -260,9 +279,13 @@
   <div id="pageLogin" class="login-wrapper">
     <div class="login-box">
       <div class="text-center mb-4">
-        <div class="logo-emblem mb-3"><i class="bi bi-mortarboard-fill"></i></div>
-        <div class="mb-1"><span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-1 fw-bold">VERSI 3.1 ENTERPRISE</span></div>
-        <h4 class="fw-bold text-dark mt-2 mb-1">EduPro Academic Suite</h4>
+        <img src="logo-wustho.png" alt="Logo Wustho Bina Insan" class="logo-wustho-login mb-2">
+        <div class="mt-2 mb-1">
+          <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1 fw-bold">
+            PORTAL AKADEMIK DIGITAL
+          </span>
+        </div>
+        <h3 class="fw-extrabold text-dark mt-2 mb-1" style="letter-spacing: -0.02em;">WUSTHO BINA INSAN</h3>
         <p class="text-muted small">Sistem Terpadu Jadwal, Jurnal, Penilaian & Presensi</p>
       </div>
       <div class="mb-3">
@@ -273,18 +296,20 @@
         <label class="form-label small fw-bold text-secondary">PASSWORD</label>
         <input type="password" id="loginPass" class="form-control" placeholder="••••••••">
       </div>
-      <button id="btnLogin" onclick="login()" class="btn btn-primary w-100 py-3 fw-bold">Masuk ke Portal <i class="bi bi-arrow-right ms-1"></i></button>
+      <button id="btnLogin" onclick="login()" class="btn btn-login-wustho w-100 py-3">
+        Masuk ke Portal <i class="bi bi-arrow-right ms-1"></i>
+      </button>
     </div>
   </div>
 
   <!-- ==================== DASHBOARD ADMIN ==================== -->
   <div id="pageAdmin" class="d-flex layout-wrapper hidden">
     <div class="sidebar p-3 d-flex flex-column">
-      <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-25">
-        <img id="adminSidebarLogo" src="https://via.placeholder.com/52?text=EDU" class="school-logo">
+      <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom border-light border-opacity-15">
+        <img id="adminSidebarLogo" src="logo-wustho.png" class="school-logo">
         <div>
-          <h6 id="adminSidebarSchoolName" class="m-0 fw-bold text-white" style="font-size: 0.9rem;">Nama Sekolah</h6>
-          <span class="badge bg-primary mt-1" style="font-size: 0.68rem;">ADMIN v3.1</span>
+          <h6 id="adminSidebarSchoolName" class="m-0 fw-bold text-white" style="font-size: 0.92rem;">WUSTHO BINA INSAN</h6>
+          <span class="badge bg-warning text-dark fw-bold mt-1" style="font-size: 0.68rem;">ADMIN PANEL</span>
         </div>
       </div>
 
@@ -308,25 +333,25 @@
       <div id="secDashboard" class="admin-sec">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <div>
-            <h4 class="fw-bold m-0">Dashboard Eksekutif</h4>
-            <p class="text-muted small m-0">Pusat kendali data guru, murid, dan jadwal terintegrasi</p>
+            <h4 class="fw-bold m-0">Dashboard Eksekutif — WUSTHO BINA INSAN</h4>
+            <p class="text-muted small m-0">Pusat kendali data guru, santri/murid, dan jadwal terintegrasi</p>
           </div>
           <span id="badgeTanggalAdmin" class="badge bg-white text-dark border px-3 py-2 rounded-pill shadow-sm"></span>
         </div>
 
         <div class="row g-3 mb-4">
           <div class="col-md-4">
-            <div class="p-4 text-white rounded-4" style="background: linear-gradient(135deg, #4f46e5, #3b82f6);">
+            <div class="p-4 text-white rounded-4" style="background: linear-gradient(135deg, #15803d, #16a34a);">
               <span class="small opacity-75 fw-bold">TENAGA PENDIDIK</span>
               <h2 id="statJmlGuru" class="fw-bold mt-1 mb-3">0</h2>
               <div class="d-flex gap-2">
-                <button onclick="exportMasterExcel('guru')" class="btn btn-light btn-sm text-primary fw-bold rounded-pill px-3">Excel</button>
+                <button onclick="exportMasterExcel('guru')" class="btn btn-light btn-sm text-success fw-bold rounded-pill px-3">Excel</button>
                 <button onclick="exportMasterPDF('guru')" class="btn btn-light btn-sm text-danger fw-bold rounded-pill px-3">PDF</button>
               </div>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="p-4 text-white rounded-4" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+            <div class="p-4 text-white rounded-4" style="background: linear-gradient(135deg, #064e3b, #022c22);">
               <span class="small opacity-75 fw-bold">PESERTA DIDIK</span>
               <h2 id="statJmlSiswa" class="fw-bold mt-1 mb-3">0</h2>
               <div class="d-flex gap-2">
@@ -336,10 +361,10 @@
             </div>
           </div>
           <div class="col-md-4">
-            <div class="p-4 text-white rounded-4" style="background: linear-gradient(135deg, #059669, #10b981);">
+            <div class="p-4 text-dark rounded-4" style="background: linear-gradient(135deg, #eab308, #facc15);">
               <span class="small opacity-75 fw-bold">SLOT JADWAL AKTIF</span>
               <h2 id="statJmlJadwal" class="fw-bold mt-1 mb-3">0</h2>
-              <small class="opacity-90">Sinkron otomatis ke panel guru</small>
+              <small class="fw-semibold">Sinkron otomatis ke panel guru</small>
             </div>
           </div>
         </div>
@@ -354,11 +379,11 @@
         <div class="import-banner p-4 mb-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-              <h5 class="fw-bold text-primary mb-1"><i class="bi bi-file-earmark-excel-fill me-2"></i>Impor Jadwal Massal via Excel (.xlsx)</h5>
+              <h5 class="fw-bold text-success mb-1"><i class="bi bi-file-earmark-excel-fill me-2"></i>Impor Jadwal Massal via Excel (.xlsx)</h5>
               <p class="text-dark small mb-0">1. Unduh template Excel &rarr; 2. Isi daftar jadwal guru &rarr; 3. Unggah kembali untuk impor otomatis.</p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-              <button onclick="unduhTemplateJadwalExcel()" class="btn btn-outline-primary fw-bold rounded-pill px-4">
+              <button onclick="unduhTemplateJadwalExcel()" class="btn btn-outline-success fw-bold rounded-pill px-4">
                 <i class="bi bi-download me-1"></i> Unduh Template Excel
               </button>
               <label class="btn btn-success fw-bold rounded-pill px-4 m-0" style="cursor:pointer;">
@@ -372,7 +397,7 @@
         <!-- FORM INPUT / EDIT JADWAL SATUAN -->
         <div id="cardFormJadwal" class="enterprise-card p-4 mb-4">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <h6 id="titleFormJadwal" class="fw-bold text-dark m-0"><i class="bi bi-plus-circle-fill text-primary me-2"></i>Tambah Jadwal Satuan (Manual)</h6>
+            <h6 id="titleFormJadwal" class="fw-bold text-dark m-0"><i class="bi bi-plus-circle-fill text-success me-2"></i>Tambah Jadwal Satuan (Manual)</h6>
             <span id="badgeModeEditJadwal" class="badge bg-warning text-dark hidden">MODE EDIT JADWAL</span>
           </div>
           <input type="hidden" id="editJadwalId">
@@ -441,7 +466,7 @@
         <div class="enterprise-card p-4 mb-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
             <div class="d-flex flex-wrap align-items-center gap-2">
-              <h6 class="fw-bold text-primary m-0">Rekap Kehadiran Mengajar Guru</h6>
+              <h6 class="fw-bold text-success m-0">Rekap Kehadiran Mengajar Guru</h6>
               <select id="filterGuruAdminGuru" class="form-select form-select-sm" style="width: 190px;" onchange="renderRekapAdminGuru()">
                 <option value="ALL">Semua Guru</option>
               </select>
@@ -488,7 +513,7 @@
       <!-- 4. KELOLA AKUN GURU -->
       <div id="secGuru" class="admin-sec hidden">
         <div class="enterprise-card p-4 mb-4">
-          <h5 id="titleFormGuru" class="fw-bold text-primary mb-3">+ Tambah Akun Guru</h5>
+          <h5 id="titleFormGuru" class="fw-bold text-success mb-3">+ Tambah Akun Guru</h5>
           <input type="hidden" id="editGuruId">
           <div class="row g-3">
             <div class="col-md-6"><input type="text" id="guruNama" class="form-control" placeholder="Nama Lengkap & Gelar"></div>
@@ -520,7 +545,7 @@
           <div class="row g-3">
             <div class="col-md-4"><input type="text" id="siswaNisn" class="form-control" placeholder="NISN / NIS"></div>
             <div class="col-md-5"><input type="text" id="siswaNama" class="form-control" placeholder="Nama Lengkap Murid"></div>
-            <div class="col-md-3"><input type="text" id="siswaKelas" class="form-control" placeholder="Kelas (Cth: 10 TKJ C)"></div>
+            <div class="col-md-3"><input type="text" id="siswaKelas" class="form-control" placeholder="Kelas (Cth: 7A / 10 TKJ)"></div>
           </div>
           <div class="mt-3 d-flex gap-2">
             <button onclick="simpanSiswa()" class="btn btn-success fw-semibold">Simpan Data Murid</button>
@@ -558,13 +583,13 @@
       <!-- 7. SETTING SEKOLAH & KEPSEK -->
       <div id="secSetting" class="admin-sec hidden">
         <div class="enterprise-card p-4">
-          <h5 class="fw-bold mb-3">Identitas Sekolah & Tanda Tangan Laporan</h5>
+          <h5 class="fw-bold mb-3">Identitas Lembaga & Tanda Tangan Laporan</h5>
           <div class="row g-3 mb-3">
-            <div class="col-md-12"><label class="form-label small fw-bold">Nama Sekolah</label><input type="text" id="setNamaSekolah" class="form-control"></div>
-            <div class="col-md-6"><label class="form-label small fw-bold">Nama Kepala Sekolah</label><input type="text" id="setNamaKepsek" class="form-control"></div>
-            <div class="col-md-6"><label class="form-label small fw-bold">NIP Kepala Sekolah</label><input type="text" id="setNipKepsek" class="form-control"></div>
+            <div class="col-md-12"><label class="form-label small fw-bold">Nama Lembaga / Sekolah</label><input type="text" id="setNamaSekolah" class="form-control" value="WUSTHO BINA INSAN"></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">Nama Kepala Sekolah / Mudir</label><input type="text" id="setNamaKepsek" class="form-control"></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">NIP Kepala Sekolah / Mudir</label><input type="text" id="setNipKepsek" class="form-control"></div>
           </div>
-          <div class="mb-3"><label class="form-label small fw-bold">Logo Sekolah</label><input type="file" id="fileLogoSekolah" class="form-control" accept="image/*"></div>
+          <div class="mb-3"><label class="form-label small fw-bold">Ganti Logo Lembaga (Opsional — Default: Logo Wustho Bina Insan)</label><input type="file" id="fileLogoSekolah" class="form-control" accept="image/*"></div>
           <div class="mb-4"><label class="form-label small fw-bold">Foto Gedung Sekolah (Banner)</label><input type="file" id="fileBannerSekolah" class="form-control" accept="image/*"></div>
           <button onclick="simpanSettingSekolah()" class="btn btn-primary fw-bold px-4">Simpan Pengaturan</button>
         </div>
@@ -577,15 +602,15 @@
     <div class="guru-hero mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div class="d-flex align-items-center gap-3">
-          <img id="guruHeaderLogo" src="https://via.placeholder.com/55?text=EDU" class="school-logo">
+          <img id="guruHeaderLogo" src="logo-wustho.png" class="school-logo">
           <div>
-            <span id="guruHeaderSchoolName" class="badge bg-info text-dark fw-bold mb-1">NAMA SEKOLAH</span>
+            <span id="guruHeaderSchoolName" class="badge bg-warning text-dark fw-bold mb-1">WUSTHO BINA INSAN</span>
             <h4 id="guruHeaderNama" class="m-0 fw-bold text-white">Nama Guru</h4>
             <small id="guruHeaderNip" class="text-white-50">NIP: -</small>
           </div>
         </div>
         <div class="d-flex align-items-center gap-3">
-          <img id="guruAvatarImg" src="https://via.placeholder.com/64?text=Foto" class="avatar-guru">
+          <img id="guruAvatarImg" src="logo-wustho.png" class="avatar-guru bg-white p-1">
           <button onclick="logout()" class="btn btn-outline-light btn-sm rounded-pill px-3">Keluar</button>
         </div>
       </div>
@@ -608,10 +633,10 @@
       <div class="enterprise-card p-4 mb-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
           <div>
-            <h5 class="fw-bold m-0 text-dark">Jadwal Mengajar Hari Ini (<span id="labelHariIniGuru" class="text-primary">-</span>)</h5>
+            <h5 class="fw-bold m-0 text-dark">Jadwal Mengajar Hari Ini (<span id="labelHariIniGuru" class="text-success">-</span>)</h5>
             <p class="text-muted small m-0">Klik tombol kehadiran pada kartu jadwal mengajar Anda di bawah ini.</p>
           </div>
-          <span id="badgeTglGuru" class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-bold"></span>
+          <span id="badgeTglGuru" class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fw-bold"></span>
         </div>
         <div id="containerJadwalHariIni" class="row g-3"></div>
       </div>
@@ -630,7 +655,7 @@
     <!-- TAB 2: JURNAL & ABSENSI MURID -->
     <div id="gTabJurnal" class="guru-sec hidden">
       <div class="enterprise-card p-4 mb-4">
-        <h6 class="fw-bold text-primary mb-3">Formulir Jurnal Mengajar</h6>
+        <h6 class="fw-bold text-success mb-3">Formulir Jurnal Mengajar</h6>
         <div class="row g-3 mb-3">
           <div class="col-md-6"><label class="form-label small fw-bold">Pilih Kelas</label><select id="guruKelas" class="form-select" onchange="renderSiswaKelasGuru()"><option value="">-- Pilih Kelas --</option></select></div>
           <div class="col-md-6"><label class="form-label small fw-bold">Mata Pelajaran</label><select id="guruMapel" class="form-select"><option value="">-- Pilih Mata Pelajaran --</option></select></div>
@@ -640,7 +665,7 @@
       </div>
 
       <div class="enterprise-card p-4 mb-4">
-        <h6 class="fw-bold text-primary mb-3">Daftar Presensi Murid</h6>
+        <h6 class="fw-bold text-success mb-3">Daftar Presensi Murid</h6>
         <div class="table-responsive">
           <table class="table table-bordered align-middle mb-0">
             <thead class="text-center"><tr><th style="width:45px;">No</th><th class="text-start">Nama Murid</th><th>Status Kehadiran</th></tr></thead>
@@ -670,7 +695,7 @@
     <!-- TAB 4: BERI NILAI SISWA -->
     <div id="gTabInputNilai" class="guru-sec hidden">
       <div class="enterprise-card p-4 mb-4">
-        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-award-fill me-2"></i>Input Penilaian Siswa</h5>
+        <h5 class="fw-bold text-success mb-3"><i class="bi bi-award-fill me-2"></i>Input Penilaian Siswa</h5>
         <div class="row g-3">
           <div class="col-md-3">
             <label class="form-label small fw-bold">Pilih Kelas</label>
@@ -700,7 +725,7 @@
       <div class="enterprise-card p-4 mb-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h6 class="fw-bold m-0">Daftar Nilai Murid (Skala 0 – 100)</h6>
-          <button onclick="isiNilaiSerentak(85)" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">Isi Cepat Semua 85</button>
+          <button onclick="isiNilaiSerentak(85)" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-semibold">Isi Cepat Semua 85</button>
         </div>
         <div class="table-responsive">
           <table class="table table-bordered align-middle mb-0">
@@ -720,7 +745,7 @@
     <div id="gTabRekapNilai" class="guru-sec enterprise-card p-4 hidden">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div>
-          <h5 class="fw-bold text-primary m-0"><i class="bi bi-table me-2"></i>Rekapitulasi Nilai Harian Siswa</h5>
+          <h5 class="fw-bold text-success m-0"><i class="bi bi-table me-2"></i>Rekapitulasi Nilai Harian Siswa</h5>
           <p class="text-muted small m-0">Menampilkan riwayat nilai per tanggal & nilai rata-rata siswa secara otomatis.</p>
         </div>
         <div class="d-flex gap-2">
@@ -757,7 +782,7 @@
     <div id="gTabRekapSiswa" class="guru-sec enterprise-card p-4 hidden">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <h6 class="fw-bold text-primary m-0">Rekap Kehadiran Siswa</h6>
+          <h6 class="fw-bold text-success m-0">Rekap Kehadiran Siswa</h6>
           <select id="filterKelasRekapGuru" class="form-select form-select-sm" style="width: 145px;" onchange="renderRekapGuruSiswa()"><option value="ALL">Semua Kelas</option></select>
           <select id="filterMapelRekapGuru" class="form-select form-select-sm" style="width: 165px;" onchange="renderRekapGuruSiswa()"><option value="ALL">Semua Mapel</option></select>
         </div>
@@ -808,11 +833,27 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxp7BV1AWr3yFdgad2m9zvcdqBkAeUfvyXzLT4YMZzQaaFjHscbJul6Gvxly5aerS7y5A/exec";
     // =========================================================================
 
+    // IDENTITAS DEFAULT OTOMATIS (TANPA PERLU UPLOAD MANUAL DI ADMIN)
+    const DEFAULT_NAMA_SEKOLAH = "WUSTHO BINA INSAN";
+    const DEFAULT_LOGO_SEKOLAH = "logo-wustho.png";
+
     let currentUser = null;
     let appData = {};
     const NAMA_HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
     function getHariIniIndonesia() { return NAMA_HARI[new Date().getDay()]; }
+
+    function getNamaSekolahAktif() {
+      const dbNama = appData.pengaturan && appData.pengaturan.namaSekolah ? appData.pengaturan.namaSekolah.trim() : "";
+      if (!dbNama || dbNama === "SMA/SMK Unggulan Nusantara" || dbNama === "Nama Sekolah") {
+        return DEFAULT_NAMA_SEKOLAH;
+      }
+      return dbNama;
+    }
+
+    function getLogoSekolahAktif() {
+      return (appData.pengaturan && appData.pengaturan.logo) ? appData.pengaturan.logo : DEFAULT_LOGO_SEKOLAH;
+    }
 
     function showLoader(pesan = "Menyinkronkan Data...") {
       document.getElementById('loaderText').innerText = pesan;
@@ -908,13 +949,16 @@
     }
 
     function renderAdminUI() {
-      document.getElementById('adminSidebarSchoolName').innerText = appData.pengaturan.namaSekolah;
+      const namaSekolah = getNamaSekolahAktif();
+      const logoSekolah = getLogoSekolahAktif();
+
+      document.getElementById('adminSidebarSchoolName').innerText = namaSekolah;
+      document.getElementById('adminSidebarLogo').src = logoSekolah;
       document.getElementById('badgeTanggalAdmin').innerText = `${getHariIniIndonesia()}, ${appData.hariIniTanggal}`;
-      document.getElementById('setNamaSekolah').value = appData.pengaturan.namaSekolah;
+      document.getElementById('setNamaSekolah').value = namaSekolah;
       document.getElementById('setNamaKepsek').value = appData.pengaturan.namaKepsek;
       document.getElementById('setNipKepsek').value = appData.pengaturan.nipKepsek;
 
-      if (appData.pengaturan.logo) document.getElementById('adminSidebarLogo').src = appData.pengaturan.logo;
       if (appData.pengaturan.banner) {
         const b = document.getElementById('adminBannerImg');
         b.src = appData.pengaturan.banner;
@@ -940,7 +984,7 @@
 
       document.getElementById('tbodySiswa').innerHTML = appData.siswa.map((s, idx) => `
         <tr>
-          <td>${s.nisn}</td><td class="fw-semibold">${s.nama}</td><td><span class="badge bg-primary bg-opacity-10 text-primary">${s.kelas}</span></td>
+          <td>${s.nisn}</td><td class="fw-semibold">${s.nama}</td><td><span class="badge bg-success bg-opacity-10 text-success">${s.kelas}</span></td>
           <td>
             <button class="btn btn-warning btn-sm" onclick="siapkanEditSiswa(${idx})"><i class="bi bi-pencil"></i></button>
             <button class="btn btn-danger btn-sm" onclick="hapusDataSiswa('${s.nisn}')"><i class="bi bi-trash"></i></button>
@@ -968,9 +1012,9 @@
     }
 
     function unduhTemplateJadwalExcel() {
-      const sampleUser = appData.guru.length ? appData.guru[0].username : "sohib";
-      const sampleKelas = appData.kelasUnik.length ? appData.kelasUnik[0] : "10 TKJ C";
-      const sampleMapel = appData.mapel.length ? appData.mapel[0].nama : "Bahasa Indonesia";
+      const sampleUser = appData.guru.length ? appData.guru[0].username : "guru1";
+      const sampleKelas = appData.kelasUnik.length ? appData.kelasUnik[0] : "7A";
+      const sampleMapel = appData.mapel.length ? appData.mapel[0].nama : "Fiqih";
 
       const templateRows = [
         { Hari: "Senin", Jam_Mulai: "07:30", Jam_Selesai: "09:00", Username_Guru: sampleUser, Kelas: sampleKelas, Mapel: sampleMapel },
@@ -980,7 +1024,7 @@
       const ws = XLSX.utils.json_to_sheet(templateRows);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Template_Jadwal");
-      XLSX.writeFile(wb, "Template_Impor_Jadwal_Pelajaran.xlsx");
+      XLSX.writeFile(wb, "Template_Jadwal_Wustho_Bina_Insan.xlsx");
     }
 
     function prosesImporJadwalExcel(input) {
@@ -1047,7 +1091,7 @@
       document.getElementById('jdwSelesai').value = "09:00";
 
       document.getElementById('cardFormJadwal').classList.remove('editing-mode');
-      document.getElementById('titleFormJadwal').innerHTML = '<i class="bi bi-plus-circle-fill text-primary me-2"></i>Tambah Jadwal Satuan (Manual)';
+      document.getElementById('titleFormJadwal').innerHTML = '<i class="bi bi-plus-circle-fill text-success me-2"></i>Tambah Jadwal Satuan (Manual)';
       document.getElementById('badgeModeEditJadwal').classList.add('hidden');
       document.getElementById('btnSimpanJadwal').innerHTML = '<i class="bi bi-calendar-plus me-1"></i> Simpan Jadwal';
       document.getElementById('btnSimpanJadwal').classList.replace('btn-warning', 'btn-primary');
@@ -1082,7 +1126,7 @@
 
       document.getElementById('tbodyJadwalAdmin').innerHTML = filtered.length ? filtered.map(j => `
         <tr>
-          <td><span class="badge bg-primary">${j.hari}</span></td>
+          <td><span class="badge bg-success">${j.hari}</span></td>
           <td class="fw-semibold">${j.jamMulai} - ${j.jamSelesai}</td>
           <td><span class="badge bg-light text-dark border">${j.kelas}</span></td>
           <td class="fw-semibold">${j.mapel}</td>
@@ -1236,7 +1280,7 @@
     }
 
     function simpanSettingSekolah() {
-      const nama = document.getElementById('setNamaSekolah').value;
+      const nama = document.getElementById('setNamaSekolah').value || DEFAULT_NAMA_SEKOLAH;
       const namaKepsek = document.getElementById('setNamaKepsek').value;
       const nipKepsek = document.getElementById('setNipKepsek').value;
       const fLogo = document.getElementById('fileLogoSekolah').files[0];
@@ -1260,13 +1304,18 @@
     }
 
     function renderGuruUI() {
-      document.getElementById('guruHeaderSchoolName').innerText = appData.pengaturan.namaSekolah;
-      if (appData.pengaturan.logo) document.getElementById('guruHeaderLogo').src = appData.pengaturan.logo;
+      document.getElementById('guruHeaderSchoolName').innerText = getNamaSekolahAktif();
+      document.getElementById('guruHeaderLogo').src = getLogoSekolahAktif();
 
       document.getElementById('guruHeaderNama').innerText = currentUser.nama;
       document.getElementById('guruHeaderNip').innerText = "NIP: " + currentUser.nip;
       const guruObj = appData.guru.find(g => g.username === currentUser.username);
-      if (guruObj && guruObj.foto) document.getElementById('guruAvatarImg').src = guruObj.foto;
+      if (guruObj && guruObj.foto) {
+        document.getElementById('guruAvatarImg').src = guruObj.foto;
+        document.getElementById('guruAvatarImg').classList.remove('bg-white', 'p-1');
+      } else {
+        document.getElementById('guruAvatarImg').src = getLogoSekolahAktif();
+      }
 
       renderJadwalDanAbsenGuru();
 
@@ -1310,7 +1359,7 @@
             <div class="p-4 text-center rounded-4 bg-light border">
               <i class="bi bi-calendar-x fs-1 text-muted"></i>
               <h6 class="fw-bold mt-2 mb-1">Tidak Ada Jadwal Mengajar Hari Ini (${hariIni})</h6>
-              <p class="text-muted small mb-0">Jadwal mengajar Anda ditetapkan oleh Administrator sekolah.</p>
+              <p class="text-muted small mb-0">Jadwal mengajar Anda ditetapkan oleh Administrator lembaga.</p>
             </div>
           </div>`;
       } else {
@@ -1336,7 +1385,7 @@
               <div class="col-md-6">
                 <div class="jadwal-card">
                   <div class="d-flex justify-content-between align-items-start mb-2">
-                    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill"><i class="bi bi-clock-fill me-1"></i> ${jdw.jamMulai} - ${jdw.jamSelesai}</span>
+                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill"><i class="bi bi-clock-fill me-1"></i> ${jdw.jamMulai} - ${jdw.jamSelesai}</span>
                     <span class="badge bg-warning text-dark">Belum Absen</span>
                   </div>
                   <h5 class="fw-bold mb-1">${jdw.mapel}</h5>
@@ -1355,7 +1404,7 @@
 
       document.getElementById('tbodySemuaJadwalGuru').innerHTML = semuaJadwalSaya.length ? semuaJadwalSaya.map(j => `
         <tr>
-          <td><span class="badge bg-primary">${j.hari}</span></td>
+          <td><span class="badge bg-success">${j.hari}</span></td>
           <td class="fw-semibold">${j.jamMulai} - ${j.jamSelesai}</td>
           <td><span class="badge bg-light text-dark border">${j.kelas}</span></td>
           <td class="fw-semibold">${j.mapel}</td>
@@ -1484,9 +1533,9 @@
 
       let headHtml = '<tr><th style="width:45px;">No</th><th>NISN</th><th class="text-start">Nama Siswa</th>';
       daftarKolom.forEach(k => {
-        headHtml += `<th><span class="d-block text-primary">${k.tanggal}</span><small class="text-muted">${k.judul}</small></th>`;
+        headHtml += `<th><span class="d-block text-success">${k.tanggal}</span><small class="text-muted">${k.judul}</small></th>`;
       });
-      headHtml += '<th class="bg-primary text-white" style="width:90px;">Rata-Rata</th></tr>';
+      headHtml += '<th class="bg-success text-white" style="width:90px;">Rata-Rata</th></tr>';
       thead.innerHTML = headHtml;
 
       tbody.innerHTML = listSiswa.map((s, idx) => {
@@ -1506,7 +1555,7 @@
         });
 
         const avg = count > 0 ? (total / count).toFixed(1) : '-';
-        rowHtml += `<td class="fw-bold bg-light text-primary">${avg}</td></tr>`;
+        rowHtml += `<td class="fw-bold bg-light text-success">${avg}</td></tr>`;
         return rowHtml;
       }).join('');
     }
@@ -1531,7 +1580,7 @@
       const judulLaporan = `Rekap Nilai Harian ${fKelas} - ${fMapel === 'ALL' ? 'Semua Mapel' : fMapel}`;
 
       if (format === 'excel') {
-        const aoa = [[judulLaporan], [`Guru Pengajar: ${currentUser.nama}`], [], headers, ...rows];
+        const aoa = [[getNamaSekolahAktif()], [judulLaporan], [`Guru Pengajar: ${currentUser.nama}`], [], headers, ...rows];
         const ws = XLSX.utils.aoa_to_sheet(aoa);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Rekap_Nilai");
@@ -1540,7 +1589,7 @@
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF('l', 'mm', 'a4');
         doc.setFontSize(13); doc.setFont("helvetica", "bold");
-        doc.text(judulLaporan, 14, 16);
+        doc.text(`${getNamaSekolahAktif()} — ${judulLaporan}`, 14, 16);
         doc.setFontSize(10); doc.setFont("helvetica", "normal");
         doc.text(`Guru Pengajar: ${currentUser.nama} (NIP. ${currentUser.nip})`, 14, 22);
 
@@ -1751,7 +1800,7 @@
       });
 
       if (format === 'excel') {
-        const aoa = [[`Periode: ${periodeStr}`], [judulLaporan], [], headerCols, ...bodyRows];
+        const aoa = [[getNamaSekolahAktif()], [`Periode: ${periodeStr}`], [judulLaporan], [], headerCols, ...bodyRows];
         const ws = XLSX.utils.aoa_to_sheet(aoa);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Presensi");
@@ -1779,7 +1828,7 @@
 
       const tglSet = Array.from(new Set(logsFiltered.map(l => l.tanggal)));
       const periodeStr = `${tglSet[0]} s/d ${tglSet[tglSet.length - 1]}`;
-      const judulLaporan = `Presensi Kehadiran Guru - ${appData.pengaturan.namaSekolah}`;
+      const judulLaporan = `Presensi Kehadiran Guru - ${getNamaSekolahAktif()}`;
 
       const headerCols = ['NIP', 'Nama Guru', ...tglSet, 'H', 'I', 'S', 'A'];
       const bodyRows = targetGuru.map(g => {
@@ -1799,7 +1848,7 @@
       });
 
       if (format === 'excel') {
-        const aoa = [[`Periode: ${periodeStr}`], [judulLaporan], [], headerCols, ...bodyRows];
+        const aoa = [[getNamaSekolahAktif()], [`Periode: ${periodeStr}`], [judulLaporan], [], headerCols, ...bodyRows];
         const ws = XLSX.utils.aoa_to_sheet(aoa);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Presensi_Guru");
@@ -1815,7 +1864,7 @@
 
       doc.setFontSize(10);
       doc.setFont("helvetica", "normal");
-      doc.text(`Periode: ${periode}`, 14, 14);
+      doc.text(`${getNamaSekolahAktif()} | Periode: ${periode}`, 14, 14);
 
       doc.setFontSize(13);
       doc.setFont("helvetica", "bold");
@@ -1870,13 +1919,13 @@
       const ws = XLSX.utils.json_to_sheet(data);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, jenis.toUpperCase());
-      XLSX.writeFile(wb, `Data_${jenis}_${appData.pengaturan.namaSekolah}.xlsx`);
+      XLSX.writeFile(wb, `Data_${jenis}_${getNamaSekolahAktif()}.xlsx`);
     }
 
     function exportMasterPDF(jenis) {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF();
-      doc.text(`Data ${jenis.toUpperCase()} - ${appData.pengaturan.namaSekolah}`, 14, 15);
+      doc.text(`Data ${jenis.toUpperCase()} - ${getNamaSekolahAktif()}`, 14, 15);
       if (jenis === 'guru') {
         doc.autoTable({ startY: 22, head: [['No', 'Nama Guru', 'NIP', 'Username']], body: appData.guru.map((g, i) => [i + 1, g.nama, g.nip, g.username]) });
       } else {
