@@ -7,6 +7,13 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>WUSTHO BINA INSAN — Sistem Akademik & Jurnal Mengajar</title>
+
+  <!-- KONFIGURASI PWA (AGAR BISA DI-INSTALL SEBAGAI APLIKASI MANDIRI) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#15803d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="logo-wustho.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -129,6 +136,20 @@
       background: linear-gradient(135deg, #166534 0%, #14532d 100%);
       color: #fef08a;
       transform: translateY(-1px);
+    }
+    .btn-install-app {
+      background: #fefce8;
+      border: 1.5px solid #eab308;
+      color: #854d0e;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      transition: all 0.2s ease;
+    }
+    .btn-install-app:hover {
+      background: #fef08a;
+      color: #713f12;
     }
 
     /* ================= SIDEBAR ADMIN ================= */
@@ -298,6 +319,11 @@
       </div>
       <button id="btnLogin" onclick="login()" class="btn btn-login-wustho w-100 py-3">
         Masuk ke Portal <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+
+      <!-- TOMBOL INSTALL APLIKASI OTOMATIS (MUNCUL JIKA PERANGKAT MENDUKUNG PWA) -->
+      <button id="btnInstallApp" onclick="installPWA()" class="btn btn-install-app w-100 mt-3 hidden">
+        <i class="bi bi-phone-fill me-1"></i> Pasang Aplikasi ke HP / Laptop
       </button>
     </div>
   </div>
@@ -836,6 +862,28 @@
     // IDENTITAS DEFAULT OTOMATIS (TANPA PERLU UPLOAD MANUAL DI ADMIN)
     const DEFAULT_NAMA_SEKOLAH = "WUSTHO BINA INSAN";
     const DEFAULT_LOGO_SEKOLAH = "logo-wustho.png";
+
+    // LOGIKA TOMBOL INSTALL APLIKASI (PWA)
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btnInstall = document.getElementById('btnInstallApp');
+      if (btnInstall) btnInstall.classList.remove('hidden');
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) {
+        alert("Untuk memasang aplikasi:\n- Di HP Android: Klik titik 3 di pojok kanan atas Chrome lalu pilih 'Tambahkan ke layar utama'.\n- Di iPhone: Klik ikon Share lalu pilih 'Add to Home Screen'.");
+        return;
+      }
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('btnInstallApp').classList.add('hidden');
+      }
+      deferredPrompt = null;
+    }
 
     let currentUser = null;
     let appData = {};
