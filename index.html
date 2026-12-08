@@ -8,9 +8,11 @@
   <meta http-equiv="Expires" content="0">
   <title>WUSTHO BINA INSAN — Sistem Akademik & Keuangan</title>
 
+  <!-- KONFIGURASI PWA (AGAR BISA DI-INSTALL SEBAGAI APLIKASI MANDIRI) -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#15803d">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="logo-wustho.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +45,7 @@
     /* ================= LOADING SPINNER ================= */
     .luxury-loader {
       position: fixed; inset: 0; background: rgba(2, 44, 34, 0.82);
-      backdrop-filter: blur(12px); z-index: 99999;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 99999;
       display: flex; align-items: center; justify-content: center;
     }
     .loader-card {
@@ -301,31 +303,58 @@
         </div>
       </div>
 
-      <!-- 1. PEMBAYARAN INFAQ MURID -->
+      <!-- 1. PEMBAYARAN INFAQ MURID (PENCARIAN OTOMATIS + OPSI MANUAL) -->
       <div id="secBendInfaq" class="bend-sec">
         <div class="enterprise-card p-4 mb-4">
-          <h5 class="fw-bold text-success mb-3"><i class="bi bi-cash-coin me-2"></i>Input Pembayaran Infaq / Administrasi Murid</h5>
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h5 class="fw-bold text-success m-0"><i class="bi bi-cash-coin me-2"></i>Input Pembayaran Infaq / Administrasi Murid</h5>
+            <span id="badgeStatusDbSiswa" class="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2 rounded-pill">
+              Database: 0 Murid Termuat
+            </span>
+          </div>
 
           <!-- MENU PENCARIAN SISWA & FILTER KELAS -->
           <div class="bg-light p-3 rounded-4 border mb-4">
-            <label class="form-label small fw-bold text-success mb-2"><i class="bi bi-search me-1"></i>Cari & Pilih Murid Pembayar</label>
-            <div class="row g-2">
-              <div class="col-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+              <label class="form-label small fw-bold text-success m-0"><i class="bi bi-search me-1"></i>Cari & Pilih Murid dari Database</label>
+              <div class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" id="switchManualSiswa" onchange="toggleModeManualSiswa()">
+                <label class="form-check-label small fw-bold text-secondary" for="switchManualSiswa">Ketik Nama & Kelas Manual</label>
+              </div>
+            </div>
+
+            <!-- MODE 1: PENCARIAN DARI DATABASE GOOGLE SHEETS -->
+            <div id="boxCariSiswaDb" class="row g-2">
+              <div class="col-md-3">
                 <select id="bendFilterKelas" class="form-select" onchange="filterDaftarSiswaBendahara()">
                   <option value="ALL">Semua Kelas</option>
                 </select>
               </div>
               <div class="col-md-4">
-                <input type="text" id="bendCariSiswaInput" class="form-control" placeholder="Ketik Nama atau NISN murid..." onkeyup="filterDaftarSiswaBendahara()">
+                <input type="text" id="bendCariSiswaInput" class="form-control" placeholder="Ketik Nama atau NISN..." oninput="filterDaftarSiswaBendahara()">
               </div>
-              <div class="col-md-4">
+              <div class="col-md-5">
                 <select id="bendSelectSiswa" class="form-select fw-bold border-success" onchange="pilihSiswaUntukInfaq()">
                   <option value="">-- Pilih Murid --</option>
                 </select>
               </div>
             </div>
-            <div id="infoSiswaTerpilih" class="mt-2 small text-muted hidden">
-              Murid Terpilih: <strong id="lblBendNamaSiswa" class="text-dark">-</strong> | NISN: <strong id="lblBendNisn">-</strong> | Kelas: <span id="lblBendKelas" class="badge bg-success">-</span>
+
+            <!-- MODE 2: INPUT MANUAL JIKA MURID BELUM ADA DI DATABASE -->
+            <div id="boxManualSiswa" class="row g-2 hidden">
+              <div class="col-md-5">
+                <input type="text" id="manualNamaSiswa" class="form-control" placeholder="Ketik Nama Lengkap Murid">
+              </div>
+              <div class="col-md-4">
+                <input type="text" id="manualNisnSiswa" class="form-control" placeholder="NISN / NIS (Opsional)">
+              </div>
+              <div class="col-md-3">
+                <input type="text" id="manualKelasSiswa" class="form-control" placeholder="Kelas (Cth: 7A)">
+              </div>
+            </div>
+
+            <div id="infoSiswaTerpilih" class="mt-2 p-2 bg-white rounded-3 border border-success border-opacity-25 small text-muted hidden">
+              <i class="bi bi-person-check-fill text-success me-1"></i> Murid Terpilih: <strong id="lblBendNamaSiswa" class="text-dark">-</strong> | NISN: <strong id="lblBendNisn">-</strong> | Kelas: <span id="lblBendKelas" class="badge bg-success">-</span>
             </div>
           </div>
 
@@ -1252,18 +1281,42 @@
       document.getElementById('keluarBulan').value = blnNow;
     }
 
+    function toggleModeManualSiswa() {
+      const isManual = document.getElementById('switchManualSiswa').checked;
+      document.getElementById('boxCariSiswaDb').classList.toggle('hidden', isManual);
+      document.getElementById('boxManualSiswa').classList.toggle('hidden', !isManual);
+      if (isManual) {
+        document.getElementById('infoSiswaTerpilih').classList.add('hidden');
+      } else {
+        pilihSiswaUntukInfaq();
+      }
+    }
+
     function renderBendaharaUI() {
       document.getElementById('bendSidebarSchoolName').innerText = getNamaSekolahAktif();
       document.getElementById('bendSidebarLogo').src = getLogoSekolahAktif();
       document.getElementById('bendNamaBaru').value = currentUser.nama;
+
+      const listSiswa = appData.siswa || [];
+      const badgeDb = document.getElementById('badgeStatusDbSiswa');
+      if (badgeDb) {
+        badgeDb.innerText = `Database: ${listSiswa.length} Murid Termuat`;
+        badgeDb.className = listSiswa.length > 0
+          ? "badge bg-success bg-opacity-10 text-success border border-success px-3 py-2 rounded-pill"
+          : "badge bg-danger bg-opacity-10 text-danger border border-danger px-3 py-2 rounded-pill";
+      }
 
       const { totalMasuk, totalKeluar, saldo } = hitungRingkasanKeuangan();
       document.getElementById('bendStatMasuk').innerText = formatRupiah(totalMasuk);
       document.getElementById('bendStatKeluar').innerText = formatRupiah(totalKeluar);
       document.getElementById('bendStatSaldo').innerText = formatRupiah(saldo);
 
-      document.getElementById('bendFilterKelas').innerHTML = '<option value="ALL">Semua Kelas</option>' +
-        appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
+      const daftarKelas = (appData.kelasUnik && appData.kelasUnik.length)
+        ? appData.kelasUnik
+        : [...new Set(listSiswa.map(s => String(s.kelas).trim()))].filter(Boolean).sort();
+
+      document.getElementById('bendFilterKelas').innerHTML = '<option value="ALL">Semua Kelas (' + daftarKelas.length + ')</option>' +
+        daftarKelas.map(k => `<option value="${k}">${k}</option>`).join('');
 
       inisialisasiDropdownTanggalKeuangan();
       filterDaftarSiswaBendahara();
@@ -1271,29 +1324,39 @@
     }
 
     function filterDaftarSiswaBendahara() {
+      const listSiswa = appData.siswa || [];
       const kls = document.getElementById('bendFilterKelas').value;
       const kata = document.getElementById('bendCariSiswaInput').value.toLowerCase().trim();
 
-      const hasil = appData.siswa.filter(s => {
-        const cocokKelas = (kls === 'ALL' || s.kelas === kls);
-        const cocokCari = (!kata || s.nama.toLowerCase().includes(kata) || s.nisn.toLowerCase().includes(kata));
+      const hasil = listSiswa.filter(s => {
+        const cocokKelas = (kls === 'ALL' || String(s.kelas).trim() === String(kls).trim());
+        const cocokCari = (!kata || String(s.nama).toLowerCase().includes(kata) || String(s.nisn).toLowerCase().includes(kata));
         return cocokKelas && cocokCari;
       });
 
       const selectEl = document.getElementById('bendSelectSiswa');
       selectEl.innerHTML = `<option value="">-- Pilih Murid (${hasil.length} ditemukan) --</option>` +
-        hasil.map(s => `<option value="${s.nisn}">${s.nama} — Kelas ${s.kelas} (${s.nisn})</option>`).join('');
+        hasil.map((s, i) => `<option value="${s.nisn}|${i}">${s.nama} — Kelas ${s.kelas} (${s.nisn})</option>`).join('');
+
+      if (kata && hasil.length > 0) {
+        selectEl.selectedIndex = 1;
+        pilihSiswaUntukInfaq();
+      } else if (!kata && kls === 'ALL') {
+        selectedSiswaBendahara = null;
+        document.getElementById('infoSiswaTerpilih').classList.add('hidden');
+      }
     }
 
     function pilihSiswaUntukInfaq() {
-      const nisn = document.getElementById('bendSelectSiswa').value;
+      const val = document.getElementById('bendSelectSiswa').value;
       const infoBox = document.getElementById('infoSiswaTerpilih');
-      if (!nisn) {
+      if (!val) {
         selectedSiswaBendahara = null;
         infoBox.classList.add('hidden');
         return;
       }
-      const s = appData.siswa.find(item => item.nisn === nisn);
+      const nisn = val.split('|')[0];
+      const s = (appData.siswa || []).find(item => String(item.nisn) === String(nisn));
       if (s) {
         selectedSiswaBendahara = s;
         document.getElementById('lblBendNamaSiswa').innerText = s.nama;
@@ -1304,7 +1367,20 @@
     }
 
     async function simpanPembayaranInfaq() {
-      if (!selectedSiswaBendahara) return alert("Silakan cari dan pilih murid terlebih dahulu!");
+      const isManual = document.getElementById('switchManualSiswa').checked;
+      let dataMurid = null;
+
+      if (isManual) {
+        const mNama = document.getElementById('manualNamaSiswa').value.trim();
+        const mNisn = document.getElementById('manualNisnSiswa').value.trim() || "-";
+        const mKelas = document.getElementById('manualKelasSiswa').value.trim() || "-";
+        if (!mNama) return alert("Ketik nama lengkap murid pada kolom input manual!");
+        dataMurid = { nama: mNama, nisn: mNisn, kelas: mKelas };
+      } else {
+        if (!selectedSiswaBendahara) return alert("Silakan cari dan pilih murid terlebih dahulu, atau aktifkan tombol 'Ketik Nama & Kelas Manual'!");
+        dataMurid = selectedSiswaBendahara;
+      }
+
       const tgl = document.getElementById('infaqTgl').value;
       const bulan = document.getElementById('infaqBulan').value;
       const tahun = document.getElementById('infaqTahun').value;
@@ -1320,9 +1396,9 @@
         tanggal: `${tgl} ${bulan} ${tahun}`,
         bulan: bulan,
         tahun: tahun,
-        nisn: selectedSiswaBendahara.nisn,
-        namaSiswa: selectedSiswaBendahara.nama,
-        kelas: selectedSiswaBendahara.kelas,
+        nisn: dataMurid.nisn,
+        namaSiswa: dataMurid.nama,
+        kelas: dataMurid.kelas,
         jenisPembayaran: jenis,
         nominal: nominal,
         keterangan: ket || "-",
@@ -1334,6 +1410,9 @@
         document.getElementById('infaqJenis').value = '';
         document.getElementById('infaqNominal').value = '';
         document.getElementById('infaqKet').value = '';
+        document.getElementById('manualNamaSiswa').value = '';
+        document.getElementById('manualNisnSiswa').value = '';
+        document.getElementById('manualKelasSiswa').value = '';
         await refreshAllData();
         tampilkanStrukCetak(res.transaksi);
       } else {
@@ -1565,7 +1644,6 @@
       document.getElementById('statJmlSiswa').innerText = appData.siswa.length + " Murid";
       document.getElementById('statJmlJadwal').innerText = appData.jadwal.length + " Sesi";
 
-      // Update Kartu Keuangan di Dashboard Admin
       const { totalMasuk, totalKeluar, saldo } = hitungRingkasanKeuangan();
       document.getElementById('adminStatMasuk').innerText = formatRupiah(totalMasuk);
       document.getElementById('adminStatKeluar').innerText = formatRupiah(totalKeluar);
